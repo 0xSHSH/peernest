@@ -24,7 +24,7 @@ jobs:
           java -ea -cp target/test p2p.SignalTest
       - run: docker compose up -d --build
       - run: |
-          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:8787/health
+          curl -fsS --retry 8 --retry-all-errors --retry-delay 2 http://127.0.0.1:8787/health
           pip install playwright
           SCREENSHOTS=1 CHROME="$(which google-chrome)" python tests/browser.py
       - uses: actions/upload-artifact@v4
