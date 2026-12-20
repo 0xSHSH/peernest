@@ -1,0 +1,6 @@
+.git
+ui/node_modules
+target
+docs
+tests
+*.log

@@ -1,0 +1,36 @@
+name: PeerNest checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci --prefix ui && npm run build --prefix ui && git diff --exit-code ui/dist
+      - run: |
+          javac --release 17 -d target/test src/main/java/p2p/App.java tests/SignalTest.java
+          java -ea -cp target/test p2p.SignalTest
+      - run: docker compose up -d --build
+      - run: |
+          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:8787/health
+          pip install playwright
+          SCREENSHOTS=1 CHROME="$(which google-chrome)" python tests/browser.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: preview
+          path: docs/receive.png
+      - if: always()
+        run: docker compose down
