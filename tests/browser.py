@@ -53,7 +53,7 @@ with sync_playwright() as pw:
         if payload:
             shot(receiver, "receive")
         with receiver.expect_download() as dl:
-            receiver.get_by_text("Save file").click()
+            receiver.get_by_role("button", name="Save file", exact=True).click()
         assert dl.value.suggested_filename == "Demo résumé.bin"
         assert Path(dl.value.path()).read_bytes() == payload
         print(len(payload), "bytes matched", flush=True)
