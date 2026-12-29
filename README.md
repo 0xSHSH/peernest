@@ -50,3 +50,10 @@ python tests/browser.py
 The test uses separate browser sessions, checks downloaded bytes and a Unicode filename, and exercises empty files, cancellation and code reuse. CI rebuilds the UI and runs the tests against Docker.
 
 PeerNest is adapted from the supplied PeerLink project. This version replaces the original local socket relay with browser data channels. [License](LICENSE)
+
+
+---
+
+If you found this repository useful, you can support [Shanmukh Sharma’s open-source work](https://buymeacoffee.com/shanmukhsharma).
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/shanmukhsharma)
